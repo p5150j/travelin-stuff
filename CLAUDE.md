@@ -50,6 +50,8 @@ restrict it by domain in the CARTO dashboard.
 
 ## Design System
 
+**The site is arus.io with the colours flipped** — same 12-column frame (`frame` in `Section.tsx`: max 1600px, `px-5 md:px-10`), numbered sections under 2px rules, mono labels, hard edges (no rounded corners, no gradient scrims). One section per page may be `inverted` (yellow ground, ink type). Secondary text is the brand yellow at reduced alpha, never a mixed olive.
+
 Everything lives in `src/app/globals.css`. **Mobile is the primary target** — very
 few readers are on desktop, so mobile is the base case and `sm:`/`lg:` are the
 exceptions.
@@ -131,7 +133,7 @@ graph LR
 
 | Route | Type | Revalidate | Indexed | Presentation |
 |---|---|---|---|---|
-| `/` | ISR | 60s | Yes | Hero + card grid (`PostGrid`, capped at 9) |
+| `/` | ISR | 60s | Yes | arus-style hero + Now list, 01 Latest (3 cards), 02 The route, 03 By the numbers (inverted), 04 About |
 | `/blog` | ISR | 60s | Yes | **Dense archive** grouped by year, oldest first (`ArchiveList`) |
 | `/blog/[slug]` | SSG + ISR | 60s | Yes | Cover hero, `.prose` body, byline |
 | `/cities` | ISR | 60s | Yes | **Chronological route** — numbered stops (`01`, `02`…) |
@@ -418,14 +420,13 @@ src/
 │       ├── PostEditor.tsx      # Full post form — cover upload, TipTap editor, tags, publish toggle
 │       └── CityCountryFields.tsx  # City/country inputs + suggestion chips + case-clash warning
 ├── components/
-│   ├── Navbar.tsx              # Sticky top nav, mobile hamburger
-│   ├── Footer.tsx              # ASYNC server component — reads getCities() for the Places column
-│   ├── PageHeader.tsx          # Shared eyebrow + display title + subtitle
+│   ├── Section.tsx             # arus.io section frame (2px rule, NN + label, 2/10 grid) + `frame` width/gutter classes
+│   ├── Navbar.tsx              # arus.io header, flipped — one line of mono labels at every width
+│   ├── Footer.tsx              # arus.io footer, flipped — one label line, no data read
+│   ├── PageHeader.tsx          # Poster title (last letter rotated 8deg) + eyebrow/subtitle in the right 4 cols
 │   ├── PostCard.tsx            # Card: image above, text below. Full-card link overlay
-│   ├── PostGrid.tsx            # Lead + two beside + even grid. Used by / only
 │   ├── ArchiveList.tsx         # Dense rows grouped by year. Used by /blog only
 │   ├── PostByline.tsx          # Author block at the foot of a post
-│   ├── HeroSection.tsx         # Homepage hero — GSAP intro timeline + CSS city-name marquee
 │   ├── FadeUp.tsx              # Wrapper: scroll-triggered fade/rise for one block
 │   ├── AnimatedPostGrid.tsx    # Wrapper: staggers <article> children into view on scroll
 │   └── editor/
@@ -448,11 +449,8 @@ scripts/
 └── register-loader.mjs
 ```
 
-**`Footer` is an async server component in the root layout**, so it costs one
-`getCities()` read per route render — including `/admin`. ISR absorbs it at 60s and
-it's wrapped in `.catch(() => [])`, so a Firestore outage degrades the footer to
-static links rather than breaking every page. Hardcode the Places list if that
-read ever matters.
+**`Footer` is a plain component with no data read.** It used to read `getCities()` on
+every render for a Places column; the homepage route list does that job now.
 
 **Animation convention:** every GSAP component is a client component that wraps its tweens in
 `gsap.context(() => {...}, ref)` and returns `ctx.revert()` from the effect. Keep this — without

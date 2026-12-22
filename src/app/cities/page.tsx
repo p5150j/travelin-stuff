@@ -5,6 +5,7 @@ import { getCities } from "@/lib/posts";
 import { citySlug, formatDateRange } from "@/lib/utils";
 import PageHeader from "@/components/PageHeader";
 import FadeUp from "@/components/FadeUp";
+import Section from "@/components/Section";
 
 export const revalidate = 60;
 
@@ -19,89 +20,59 @@ export default async function CitiesPage() {
   const cities = await getCities().catch(() => []);
 
   return (
-    <div className="max-w-5xl mx-auto px-5 sm:px-8 py-16">
+    <>
       <PageHeader
-        eyebrow="The Route"
+        eyebrow="The route"
         title="Cities"
-        subtitle={
-          cities.length > 0
-            ? `${cities.length} cities, in the order I lived them.`
-            : undefined
-        }
+        subtitle={cities.length > 0 ? `${cities.length} cities, in the order I lived them.` : undefined}
       />
 
-      {cities.length === 0 ? (
-        <p className="text-muted text-center py-24">No cities yet.</p>
-      ) : (
-        <ol>
-          {cities.map((entry, i) => (
-            <li key={entry.city}>
-              <FadeUp>
-                <Link
-                  href={`/cities/${encodeURIComponent(citySlug(entry.city))}`}
-                  className="group block sm:grid sm:grid-cols-5 sm:gap-8 sm:items-center"
-                >
-                  {/* Photography leads. The old version of this page had none —
-                      on a travel blog, which was the core problem with it. */}
-                  <div className="relative overflow-hidden rounded-xl bg-raised aspect-[4/3] sm:aspect-[4/3] sm:col-span-3">
-                    {entry.coverImage ? (
-                      <>
+      <Section n="01" label="Stops">
+        {cities.length === 0 ? (
+          <p className="text-xl">No cities yet.</p>
+        ) : (
+          <ol>
+            {cities.map((entry, i) => (
+              <li key={entry.city}>
+                <FadeUp>
+                  {/* Stop number, photo, then the place — oldest first, so the
+                      sort order IS the narrative. */}
+                  <Link
+                    href={`/cities/${encodeURIComponent(citySlug(entry.city))}`}
+                    className={`group grid grid-cols-1 md:grid-cols-10 gap-x-6 gap-y-4 py-8 ${i > 0 ? "border-t border-ink" : "pt-0"}`}
+                  >
+                    <span className="md:col-span-1 font-mono text-[13px] tabular-nums">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <div className="md:col-span-5 relative overflow-hidden bg-raised aspect-[16/10]">
+                      {entry.coverImage && (
                         <Image
                           src={entry.coverImage}
                           alt={entry.city}
                           fill
-                          sizes="(min-width: 640px) 60vw, 100vw"
+                          sizes="(min-width: 768px) 45vw, 100vw"
                           className="grade object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                         />
-                        {/* Ink scrim grounds the photo into the black page. */}
-                        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-bg/40 via-transparent to-transparent pointer-events-none" />
-                      </>
-                    ) : (
-                      <div className="absolute inset-0 bg-gradient-to-br from-raised to-border" />
-                    )}
-                  </div>
-
-                  <div className="pt-4 sm:pt-0 sm:col-span-2">
-                    {/* Index + country as one tiny line. The stop number is
-                        deliberately small — post count used to be the biggest
-                        element on this page, which was backwards. */}
-                    <p className="label mb-2 block">
-                      <span className="tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                      {entry.country && (
-                        <>
-                          <span className="mx-2 text-faint" aria-hidden>·</span>
-                          {entry.country}
-                        </>
                       )}
-                    </p>
-
-                    <h2 className="font-serif text-[2.125rem] sm:text-[2.5rem] font-bold text-ink leading-[1.04] tracking-[-0.025em]">
-                      <span className="box-decoration-clone group-hover:bg-yellow group-hover:text-bg transition-colors">
-                        {entry.city}
-                      </span>
-                    </h2>
-
-                    <p className="meta mt-3">
-                      {formatDateRange(entry.firstAt, entry.lastAt)}
-                      <span className="mx-2 text-faint" aria-hidden>·</span>
-                      <span className="tabular-nums">{entry.count}</span>
-                      {entry.count === 1 ? " post" : " posts"}
-                    </p>
-                  </div>
-                </Link>
-              </FadeUp>
-
-              {/* Connector between stops — omitted after the last one so the
-                  route reads as ending rather than continuing. */}
-              {i < cities.length - 1 && (
-                <div className="h-14 sm:h-16 flex justify-center sm:justify-start" aria-hidden>
-                  <span className="w-px bg-border sm:ml-[30%]" />
-                </div>
-              )}
-            </li>
-          ))}
-        </ol>
-      )}
-    </div>
+                    </div>
+                    <div className="md:col-span-4 md:self-end">
+                      <p className="label border-t border-ink pt-2 mb-3">{entry.country}</p>
+                      <h2 className="font-black text-[2.5rem] md:text-[3.25rem] leading-[0.95] tracking-[-0.035em]">
+                        <span className="box-decoration-clone group-hover:bg-yellow group-hover:text-bg transition-colors">
+                          {entry.city}
+                        </span>
+                      </h2>
+                      <p className="font-mono text-[13px] mt-3">
+                        {formatDateRange(entry.firstAt, entry.lastAt)} · {entry.count} {entry.count === 1 ? "post" : "posts"}
+                      </p>
+                    </div>
+                  </Link>
+                </FadeUp>
+              </li>
+            ))}
+          </ol>
+        )}
+      </Section>
+    </>
   );
 }

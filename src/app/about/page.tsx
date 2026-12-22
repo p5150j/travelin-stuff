@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import FadeUp from "@/components/FadeUp";
+import PageHeader from "@/components/PageHeader";
+import Section from "@/components/Section";
 
 export const metadata: Metadata = {
   title: "About",
@@ -10,43 +12,29 @@ export const metadata: Metadata = {
   openGraph: { url: "/about", images: ["/opengraph-image"] },
 };
 
-/* Section head: numbered mono label over a full-strength rule — the arus
-   section anatomy, carried onto the reading column. */
-function SectionHead({ n, label }: { n: string; label: string }) {
-  return (
-    <div className="flex items-baseline justify-between border-t-2 border-t-ink pt-3 mb-6">
-      <span className="label tabular-nums">{n}</span>
-      <span className="label">{label}</span>
-    </div>
-  );
-}
+const underline = "label inline-block border-b-2 border-b-ink pb-0.5 hover:bg-yellow hover:text-bg transition-colors";
 
 export default function AboutPage() {
-  return (
-    <div className="max-w-3xl mx-auto px-5 sm:px-8 py-16">
-      <FadeUp className="border-b border-border pb-10 mb-12">
-        <p className="label chip mb-5">The Story</p>
-        <h1 className="font-serif text-[2.75rem] sm:text-6xl text-ink leading-[0.98]">
-          About
-        </h1>
-        <p className="text-muted mt-5 text-[1.0625rem] sm:text-xl leading-relaxed max-w-xl">
-          I&apos;m Patrick. By day I architect AI systems that have to work in
-          production, not just in a demo. The rest of the time I live in the
-          places most people only visit.
-        </p>
-      </FadeUp>
+  const now = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "America/Denver" });
 
-      <FadeUp className="mb-14">
-        <SectionHead n="01" label="The Operator" />
-        <div className="prose">
+  return (
+    <>
+      <PageHeader
+        eyebrow="The story"
+        title="About"
+        subtitle="I'm Patrick. By day I build and lead the engineering teams that ship AI. The rest of the time I live in the places most people only visit."
+      />
+
+      <Section n="01" label="The Operator">
+        <FadeUp className="prose md:text-[1.1875rem]">
           <p>
             Fourteen years shipping software. Three exits. Teams from two to
             80+, products from $0 to $50M ARR. I&apos;ve been the CTO, the VP
             of Engineering, the technical product guy — usually the one
             architecting strategy on Monday and pushing production code on
-            Friday. These days that means enterprise AI: fine-tuning
-            open-source models, GraphRAG over corporate repositories, systems
-            where the data never leaves the building.
+            Friday. These days that means CTO at Engage Mobilize, moving
+            oilfield operations onto an AI-native platform with agents doing
+            real work inside the product.
           </p>
           <p>
             I mentor early-stage AI companies at Techstars — All-Star, three
@@ -57,12 +45,11 @@ export default function AboutPage() {
             The job is the engine. It funds the route, and it&apos;s why every
             post on this blog cares about upload speed.
           </p>
-        </div>
-      </FadeUp>
+        </FadeUp>
+      </Section>
 
-      <FadeUp className="mb-14">
-        <SectionHead n="02" label="The Route" />
-        <div className="prose">
+      <Section n="02" label="The Route">
+        <FadeUp className="prose md:text-[1.1875rem]">
           <p>
             Six countries and counting. Not two-week tourist passes — months
             at a time, working US hours, with a Starlink in the luggage.
@@ -78,12 +65,11 @@ export default function AboutPage() {
             hospitals, visas — then I commit. The underrated spot, not the
             influencer hotspot.
           </p>
-        </div>
-      </FadeUp>
+        </FadeUp>
+      </Section>
 
-      <FadeUp className="mb-14">
-        <SectionHead n="03" label="The Other Resume" />
-        <div className="prose">
+      <Section n="03" label="The Other Resume">
+        <FadeUp className="prose md:text-[1.1875rem]">
           <p>
             The defining fact of my adult life isn&apos;t on the resume: I
             raised my kids as a full-time single parent for twenty years. Both
@@ -97,12 +83,11 @@ export default function AboutPage() {
             closed, and I&apos;m out here working out — in real time — what the
             next twenty years are for.
           </p>
-        </div>
-      </FadeUp>
+        </FadeUp>
+      </Section>
 
-      <FadeUp className="mb-14">
-        <SectionHead n="04" label="Why This Exists" />
-        <div className="prose">
+      <Section n="04" label="Why This Exists">
+        <FadeUp className="prose md:text-[1.1875rem]">
           <p>
             This is not a highlight reel. I write the version I wished existed
             when I was running the numbers on a place: what it actually costs,
@@ -116,47 +101,34 @@ export default function AboutPage() {
             there. Useful to the next person who actually wants to go — not
             just scroll.
           </p>
-        </div>
-      </FadeUp>
+        </FadeUp>
+      </Section>
 
-      {/* The arus "Now" list, verbatim anatomy: label row with the date, then
-          hairline rows. Update as the route moves. */}
-      <FadeUp>
-        <ul className="text-[0.9375rem] leading-snug">
-          <li className="label border-t-2 border-t-ink pt-2 pb-2 flex justify-between">
-            <span>Now</span>
-            <span>September 2026</span>
-          </li>
-          <li className="border-b border-border py-2.5 text-body">
-            Architecting an in-house AI platform for an enterprise compliance
-            company. Remote, like always.
-          </li>
-          <li className="border-b border-border py-2.5 text-body">
-            Writing from an island that gets more rain than my Starlink would
-            prefer. Teaching free coding and AI classes while I&apos;m here.
-          </li>
-          <li className="border-b border-border py-2.5 text-body font-semibold">
-            Next stop: already booked. Watch the route.
-          </li>
-        </ul>
+      <Section n="05" label="Now">
+        <FadeUp className="max-w-2xl">
+          <ul className="text-[0.9375rem] md:text-[1.0625rem] leading-snug">
+            <li className="label border-t border-ink pt-2 pb-2 flex justify-between">
+              <span>Now</span>
+              <span>{now}</span>
+            </li>
+            <li className="border-b border-border py-2.5">
+              CTO at Engage Mobilize, moving oilfield operations onto an AI-native platform. Remote, like always.
+            </li>
+            <li className="border-b border-border py-2.5">
+              Writing from an island that gets more rain than my Starlink would prefer. Teaching free coding and AI
+              classes while I&apos;m here.
+            </li>
+            <li className="border-b border-border py-2.5 font-semibold">Next stop: already booked. Watch the route.</li>
+          </ul>
 
-        <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-          <Link
-            href="/blog"
-            className="label inline-block border-b-2 border-b-ink pb-0.5 hover:bg-yellow hover:text-bg transition-colors"
-          >
-            Read the field reports →
-          </Link>
-          <a
-            href="https://arus.io"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="label inline-block border-b-2 border-b-ink pb-0.5 hover:bg-yellow hover:text-bg transition-colors"
-          >
-            The work side: arus.io →
-          </a>
-        </div>
-      </FadeUp>
-    </div>
+          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+            <Link href="/blog" className={underline}>Read the field reports →</Link>
+            <a href="https://arus.io" target="_blank" rel="noopener noreferrer" className={underline}>
+              The work side: arus.io →
+            </a>
+          </div>
+        </FadeUp>
+      </Section>
+    </>
   );
 }

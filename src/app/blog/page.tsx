@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/posts";
 import PageHeader from "@/components/PageHeader";
 import ArchiveList from "@/components/ArchiveList";
+import Section from "@/components/Section";
 
 export const revalidate = 60;
 
@@ -19,20 +20,23 @@ export default async function BlogPage() {
   const posts = await getAllPosts(true).catch(() => []);
 
   return (
-    // Narrower than the card grid was — dense rows want a shorter measure so the
-    // eye doesn't have to travel from thumbnail to city across a 72rem line.
-    <div className="max-w-3xl mx-auto px-5 sm:px-8 py-16">
+    <>
       <PageHeader
         eyebrow="Archive"
-        title="All Posts"
-        subtitle={`${posts.length} entries and counting.`}
+        title="Posts"
+        subtitle={`${posts.length} entries and counting, oldest first.`}
       />
 
-      {posts.length === 0 ? (
-        <p className="text-muted text-center py-24">No posts yet — check back soon.</p>
-      ) : (
-        <ArchiveList posts={posts} />
-      )}
-    </div>
+      <Section n="01" label="By year">
+        {posts.length === 0 ? (
+          <p className="text-xl">No posts yet — check back soon.</p>
+        ) : (
+          // Dense rows want a shorter measure than the full ten columns.
+          <div className="max-w-4xl">
+            <ArchiveList posts={posts} />
+          </div>
+        )}
+      </Section>
+    </>
   );
 }

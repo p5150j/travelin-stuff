@@ -74,7 +74,7 @@ export default function PostMap({ city, lat, lon }: Props) {
       <div
         ref={ref}
         aria-label={`Map showing ${city}`}
-        className="h-56 sm:h-72 w-full rounded-xl overflow-hidden border border-border bg-raised"
+        className="h-56 sm:h-72 w-full overflow-hidden border border-border bg-raised"
       />
       {/* Required by the OSM (ODbL) and CARTO basemap licenses — kept, but as
           a spec footnote in our own type rather than Leaflet's overlay. */}

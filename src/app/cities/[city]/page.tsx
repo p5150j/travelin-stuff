@@ -4,6 +4,7 @@ import { getAllPosts, getPostsByCity, getCities } from "@/lib/posts";
 import { citySlug } from "@/lib/utils";
 import PostCard from "@/components/PostCard";
 import PageHeader from "@/components/PageHeader";
+import Section from "@/components/Section";
 
 export const revalidate = 60;
 
@@ -54,7 +55,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
   const posts = await getPostsByCity(matchingCity).catch(() => []);
 
   return (
-    <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16">
+    <>
       {/* matchingCity is the name as stored on the post. The slug-derived
           title-case version this used to show disagreed with /cities for any
           city not entered in Title Case, and mangled acronyms. */}
@@ -64,11 +65,13 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
         subtitle={`${posts.length} post${posts.length !== 1 ? "s" : ""}`}
       />
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12 lg:gap-y-14">
-        {posts.map((post) => (
-          <PostCard key={post.id} post={post} />
-        ))}
-      </div>
-    </div>
+      <Section n="01" label="Posts">
+        <div className="grid md:grid-cols-3 gap-x-6 gap-y-12">
+          {posts.map((post) => (
+            <PostCard key={post.id} post={post} />
+          ))}
+        </div>
+      </Section>
+    </>
   );
 }
