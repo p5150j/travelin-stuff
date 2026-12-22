@@ -132,7 +132,7 @@ graph LR
 | Route | Type | Revalidate | Indexed | Presentation |
 |---|---|---|---|---|
 | `/` | ISR | 60s | Yes | Hero + card grid (`PostGrid`, capped at 9) |
-| `/blog` | ISR | 60s | Yes | **Dense archive** grouped by year (`ArchiveList`) |
+| `/blog` | ISR | 60s | Yes | **Dense archive** grouped by year, oldest first (`ArchiveList`) |
 | `/blog/[slug]` | SSG + ISR | 60s | Yes | Cover hero, `.prose` body, byline |
 | `/cities` | ISR | 60s | Yes | **Chronological route** — numbered stops (`01`, `02`…) |
 | `/cities/[city]` | SSG + ISR | 60s | Yes | Card grid filtered to one city |

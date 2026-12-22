@@ -15,7 +15,7 @@ interface YearGroup {
 }
 
 /**
- * The /blog archive: dense chronological rows grouped by year, with a small
+ * The /blog archive: dense chronological rows grouped by year, oldest first, with a small
  * thumbnail per entry.
  *
  * Deliberately not cards. Cards are a showcase format — they're right on the
@@ -27,9 +27,10 @@ interface YearGroup {
 export default function ArchiveList({ posts }: Props) {
   const groups: YearGroup[] = [];
 
-  // posts arrive publishedAt DESC, so a single pass preserves order and the
-  // groups come out newest-year-first for free.
-  for (const post of posts) {
+  // Oldest first: the archive reads as the route, from the first stop forward.
+  // posts arrive publishedAt DESC, so walking them reversed yields ascending
+  // years and ascending posts within each year in a single pass.
+  for (const post of [...posts].reverse()) {
     const year = post.publishedAt?.toDate().getFullYear() ?? null;
     const current = groups[groups.length - 1];
     if (current && current.year === year) current.posts.push(post);
