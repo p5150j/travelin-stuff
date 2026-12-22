@@ -208,6 +208,10 @@ Deploy/update indexes: `firebase deploy --only firestore:indexes`
 | `getCities()` | `CityEntry[]` | Per-city cover image + `firstAt`/`lastAt`, **ordered chronologically** |
 | `distinctCities(posts)` | `{city, country, count}[]` | **Pure** — derives from posts you already hold, no read |
 
+**The editor has a Date field that sets `publishedAt`** (noon UTC on the chosen day; blank =
+today on first publish). Posts are often written long after the stop, so set it to when you
+were there: it decides the post's place in the archive and on the route.
+
 **`getCities()` date ranges come from `publishedAt`, a proxy for when you were
 actually there.** Publish as you go and it's accurate; backfill an old post and
 that city's range shifts and can reorder the `/cities` route. A dedicated

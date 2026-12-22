@@ -28,6 +28,10 @@ export default function PostEditor({ post, onSave, onCancel, knownCities }: Prop
   const [coverImage, setCoverImage] = useState(post?.coverImage ?? "");
   const [tags, setTags] = useState(post?.tags.join(", ") ?? "");
   const [published, setPublished] = useState(post?.published ?? false);
+  // The post's date drives its order on the site (archive, /cities, the route),
+  // so it's set by hand: a post is often written long after the stop it's about.
+  // Blank means "stamp today on first publish".
+  const [date, setDate] = useState(post?.publishedAt ? post.publishedAt.toDate().toISOString().slice(0, 10) : "");
   const [saving, setSaving] = useState(false);
   const [coverUploading, setCoverUploading] = useState(false);
   const coverInputRef = useRef<HTMLInputElement>(null);
@@ -66,7 +70,12 @@ export default function PostEditor({ post, onSave, onCancel, knownCities }: Prop
       coverImage: coverImage.trim(),
       tags: [...new Set(tags.split(",").map((t) => t.trim()).filter(Boolean))],
       published,
-      publishedAt: published ? (post?.publishedAt ?? now) : null,
+      // Noon UTC so the calendar day reads the same in every timezone.
+      publishedAt: published
+        ? date
+          ? Timestamp.fromDate(new Date(`${date}T12:00:00Z`))
+          : (post?.publishedAt ?? now)
+        : null,
       createdAt: post?.createdAt ?? now,
       updatedAt: now,
     });
@@ -110,6 +119,11 @@ export default function PostEditor({ post, onSave, onCancel, knownCities }: Prop
           inputCls={inputCls}
           labelCls={labelCls}
         />
+
+        <div>
+          <label className={labelCls}>Date (sets where it sits on the route)</label>
+          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={inputCls} />
+        </div>
 
         <div>
           <label className={labelCls}>Cover Image</label>
