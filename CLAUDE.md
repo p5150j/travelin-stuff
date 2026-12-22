@@ -2,6 +2,10 @@
 
 # Wandering & Working — Travel Blog
 
+> **Writing anything for this site? Read `PATRICK-VOICE.md` first** (repo root, gitignored).
+> It's Patrick's voice profile: every word on the site and in posts is written in it. It holds
+> private details (Section 9), so it never gets committed, quoted, or published. This repo is public.
+
 Next.js 16 (App Router) travel blog + Firebase CMS. Patrick documents 2 years of remote work travel — deep-dives into cities lived in, not just visited. Variable posting cadence (daily for months in one place, or single posts per location).
 
 **Pro features are planned later** (subscriptions, user accounts, city guides, gear lists) once content and audience are built. Don't add auth guards, paywalls, or user-facing complexity until explicitly asked.
