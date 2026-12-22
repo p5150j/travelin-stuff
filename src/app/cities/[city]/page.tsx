@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   // Prefer the stored city name and its cover photo over anything derived from
   // the slug — the entry already carries both. Falls back to a title-cased slug
   // so metadata still renders if Firestore is unreachable.
-  const entry = (await getCities().catch(() => [])).find((c) => citySlug(c.city) === slug);
+  const entry = (await getCities().catch(() => [])).find((c) => citySlug(c.city) === citySlug(decodeURIComponent(slug)));
   const label = entry?.city ?? slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   const description = `All posts from my time living and working in ${label}.`;
 
@@ -48,7 +48,8 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
   const { city: slug } = await params;
 
   const allPosts = await getAllPosts(true).catch(() => []);
-  const matchingCity = allPosts.find((p) => citySlug(p.city) === slug)?.city;
+  // Folding the incoming param too keeps old accented links (/cities/k%C3%B6ln) working.
+  const matchingCity = allPosts.find((p) => citySlug(p.city) === citySlug(decodeURIComponent(slug)))?.city;
 
   if (!matchingCity) notFound();
 

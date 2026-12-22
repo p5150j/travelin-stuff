@@ -35,7 +35,13 @@ export function truncate(str: string, length = 160): string {
  * had to be made in all of them or links silently 404.
  */
 export function citySlug(city: string): string {
-  return city.toLowerCase().replace(/\s+/g, "-");
+  // Accents fold to ASCII ("Köln" → "koln"): Next hands the route param over
+  // still percent-encoded, so a non-ASCII slug never matched and 404'd.
+  return city
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\s+/g, "-");
 }
 
 /**
