@@ -10,6 +10,10 @@
     "verify:editor": "node --experimental-strip-types --import ./scripts/register-loader.mjs scripts/verify-editor.ts"
   },
   "dependencies": {
+    "@deck.gl/core": "^9.4.3",
+    "@deck.gl/geo-layers": "^9.4.3",
+    "@deck.gl/layers": "^9.4.3",
+    "@deck.gl/react": "^9.4.3",
     "@tiptap/extension-image": "^3.26.0",
     "@tiptap/extension-link": "^3.26.0",
     "@tiptap/extension-placeholder": "^3.26.0",
@@ -24,7 +28,9 @@
     "leaflet": "^1.9.4",
     "next": "16.2.9",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   },
   "devDependencies": {
     "@netlify/plugin-nextjs": "^5.15.11",
@@ -32,6 +38,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/topojson-client": "^3.1.5",
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
     "tailwindcss": "^4",

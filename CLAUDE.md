@@ -140,7 +140,7 @@ graph LR
 | `/` | ISR | 60s | Yes | arus-style hero + Now list, 01 Latest (3 cards), 02 The route, 03 By the numbers (inverted), 04 About |
 | `/blog` | ISR | 60s | Yes | **Dense archive** grouped by year, oldest first (`ArchiveList`) |
 | `/blog/[slug]` | SSG + ISR | 60s | Yes | Cover hero, `.prose` body, byline |
-| `/cities` | ISR | 60s | Yes | **Chronological route** — numbered stops (`01`, `02`…) |
+| `/cities` | ISR | 60s | Yes | **01 The globe** (deck.gl, `GlobeScene.tsx`: the route as flight paths, chips + "Show on the globe" fly to a city via `lib/globe-focus.ts`; cities geocoded server-side, `NEXT_STOP` from `lib/site.ts`), then **02 Stops**, the chronological route |
 | `/cities/[city]` | SSG + ISR | 60s | Yes | Card grid filtered to one city |
 | `/about` | Static | — | Yes | |
 | `/admin` | Client-only | — | **No** | |

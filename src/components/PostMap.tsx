@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import "leaflet/dist/leaflet.css";
+import { BASEMAP_URL } from "@/lib/basemap";
 
 interface Props {
   city: string;
@@ -13,10 +14,6 @@ interface Props {
  * basemap. Deliberately a GRAPHIC, not a widget — every interaction is off
  * (no zoom, no drag), it just locates the post. Leaflet loads inside the
  * effect so none of it touches the server bundle.
- *
- * The CARTO key is hardcoded on purpose: basemap keys ship to every browser
- * in the tile URLs regardless — it's domain-restricted in the CARTO
- * dashboard, not hidden.
  */
 export default function PostMap({ city, lat, lon }: Props) {
   const ref = useRef<HTMLDivElement>(null);
@@ -48,10 +45,7 @@ export default function PostMap({ city, lat, lon }: Props) {
       // 257px seam-overlap rule in globals.css (tiles must stay 256-based).
       // The overlap is what actually kills the hairline seams at fractional
       // zoom/DPR; retina sharpness loses the trade.
-      L.tileLayer(
-        "https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=cb1_4jei_1_a284ddb7a10f6ae720ffa171",
-        { maxZoom: 19 }
-      ).addTo(map);
+      L.tileLayer(BASEMAP_URL, { maxZoom: 19 }).addTo(map);
 
       // divIcon with zero footprint; the .map-pin chip centers itself with a
       // CSS transform, so the name can be any length without anchor math.

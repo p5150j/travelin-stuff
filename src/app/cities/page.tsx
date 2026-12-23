@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { getCities } from "@/lib/posts";
+import { getAllPosts, getCities } from "@/lib/posts";
+import { geocodeCity } from "@/lib/geocode";
 import { citySlug, formatDateRange } from "@/lib/utils";
 import PageHeader from "@/components/PageHeader";
 import FadeUp from "@/components/FadeUp";
 import Section from "@/components/Section";
+import CitiesGlobe from "@/components/CitiesGlobe";
+import ShowOnGlobe from "@/components/ShowOnGlobe";
+import type { Pin } from "@/components/GlobeScene";
+import { NEXT_STOP } from "@/lib/site";
 
 export const revalidate = 60;
 
@@ -17,7 +22,24 @@ export const metadata: Metadata = {
 };
 
 export default async function CitiesPage() {
-  const cities = await getCities().catch(() => []);
+  const [cities, posts] = await Promise.all([getCities().catch(() => []), getAllPosts(true).catch(() => [])]);
+
+  // One pin per city. It links to the post when there's only one, else to the
+  // city page. Geocoded one at a time: Nominatim allows 1 req/s on a cold cache.
+  const pins: Pin[] = [];
+  for (const c of cities) {
+    const point = await geocodeCity(c.city, c.country).catch(() => null);
+    if (!point) continue;
+    const own = posts.filter((p) => p.city === c.city);
+    pins.push({
+      city: c.city,
+      when: c.firstAt ? c.firstAt.toDate().toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }) : "",
+      href: own.length === 1 ? `/blog/${own[0].slug}` : `/cities/${encodeURIComponent(citySlug(c.city))}`,
+      cover: c.coverImage,
+      ...point,
+    });
+  }
+  const nextPoint = await geocodeCity(NEXT_STOP.city, NEXT_STOP.country).catch(() => null);
 
   return (
     <>
@@ -27,7 +49,13 @@ export default async function CitiesPage() {
         subtitle={cities.length > 0 ? `${cities.length} cities, in the order I lived them.` : undefined}
       />
 
-      <Section n="01" label="Stops">
+      {pins.length > 0 && (
+        <Section n="01" label="The globe">
+          <CitiesGlobe pins={pins} next={nextPoint ? { city: NEXT_STOP.city, ...nextPoint } : null} />
+        </Section>
+      )}
+
+      <Section n="02" label="Stops">
         {cities.length === 0 ? (
           <p className="text-xl">No cities yet.</p>
         ) : (
@@ -67,6 +95,13 @@ export default async function CitiesPage() {
                       </p>
                     </div>
                   </Link>
+                  {pins.some((p) => p.city === entry.city) && (
+                    <div className="md:grid md:grid-cols-10 md:gap-x-6 -mt-4 pb-6">
+                      <div className="md:col-start-7 md:col-span-4">
+                        <ShowOnGlobe city={entry.city} />
+                      </div>
+                    </div>
+                  )}
                 </FadeUp>
               </li>
             ))}
