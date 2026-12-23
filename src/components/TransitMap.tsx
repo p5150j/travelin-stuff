@@ -22,7 +22,7 @@ export interface Stop {
 const SPURS: Record<string, string[]> = {
   "El Nido": ["Puerto Princesa", "Corong Corong", "Nacpan Beach"],
   Köln: ["Bleiswijk lab", "The Hague", "Frankfurt"],
-  "Australian Coastal": ["Melbourne", "Mildura", "Brisbane", "Gold Coast", "Byron Bay", "Sydney"],
+  "Australian Coastal": ["Melbourne", "Mildura", "Brisbane", "Gold Coast", "Byron Bay", "K’gari", "Sydney"],
   Saigon: ["Dalat", "Da Nang"],
   Split: ["Zagreb"],
   Puna: ["Hilo", "Pahoa", "Red Road"],
