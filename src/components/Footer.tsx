@@ -16,6 +16,7 @@ export default function Footer() {
         <div className="flex gap-4">
           <Link href="/blog" className="hover:underline underline-offset-4">posts</Link>
           <Link href="/cities" className="hover:underline underline-offset-4">cities</Link>
+          <Link href="/gear" className="hover:underline underline-offset-4">gear</Link>
           <Link href="/about" className="hover:underline underline-offset-4">about</Link>
           <a href="https://arus.io" target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4">arus.io</a>
         </div>

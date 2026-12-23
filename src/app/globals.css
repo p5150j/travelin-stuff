@@ -582,3 +582,18 @@ body {
   pointer-events: none;
   color: var(--ink);
 }
+
+/* /gear wiring diagram (React Flow). Handles exist only so wires know which side to leave from. */
+.rig-flow .rig-handle {
+  width: 1px;
+  height: 1px;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+}
+.rig-flow .react-flow__edge-path { stroke-linecap: square; transition: opacity 0.2s; }
+.rig-flow .react-flow__edge.animated path { stroke-dasharray: 6 4; animation-duration: 0.8s; }
+.rig-flow .react-flow__node { cursor: default; }
+.rig-flow .react-flow__node a { cursor: pointer; }

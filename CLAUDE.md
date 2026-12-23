@@ -143,6 +143,7 @@ graph LR
 | `/cities` | ISR | 60s | Yes | **01 The globe** (deck.gl, `GlobeScene.tsx`: the route as flight paths, chips + "Show on the globe" fly to a city via `lib/globe-focus.ts`; cities geocoded server-side, `NEXT_STOP` from `lib/site.ts`), then **02 Stops**, the chronological route |
 | `/cities/[city]` | SSG + ISR | 60s | Yes | Card grid filtered to one city |
 | `/about` | Static | — | Yes | |
+| `/gear` | Static | — | Yes | **01 The rig** (React Flow wiring diagram, `GearRig.tsx`; turns on its side under 760px), then the kit by group. All data in `lib/gear.ts`; photos are `public/gear/<id>.webp` (grayscale, white, 480px square) |
 | `/admin` | Client-only | — | **No** | |
 | `/api/*` | — | — | **No** | |
 | `/sitemap.xml` | Dynamic | — | — | |

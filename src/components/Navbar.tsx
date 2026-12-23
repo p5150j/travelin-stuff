@@ -5,9 +5,9 @@ import { frame } from "./Section";
 
 /**
  * The arus.io header, colours flipped: 2px rule on top, hairline below, one
- * line of mono labels at every width. Three short links fit a 390px phone, so
- * there's no drawer; the tagline and the arus.io link only appear once there's
- * room for them.
+ * line of mono labels at every width. Four short links need 380px, so under
+ * 400px the name shortens to W&W instead of opening a drawer; the tagline and
+ * the arus.io link only appear once there's room for them.
  */
 export default function Navbar() {
   const pathname = usePathname();
@@ -24,7 +24,10 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-bg text-ink border-t-2 border-ink border-b border-ink">
       <div className={`${frame} py-3 flex items-baseline gap-x-8 whitespace-nowrap label`}>
-        <Link href="/" className="hover:underline underline-offset-4">Wandering &amp; Working</Link>
+        <Link href="/" className="hover:underline underline-offset-4" aria-label="Wandering & Working">
+          <span className="max-[399px]:hidden">Wandering &amp; Working</span>
+          <span className="min-[400px]:hidden">W&amp;W</span>
+        </Link>
         <span className="hidden lg:block">A life in motion · remote, like always</span>
         <a
           href="https://arus.io"
@@ -37,6 +40,7 @@ export default function Navbar() {
         <nav className="ml-auto flex gap-3 md:gap-4">
           {link("/blog", "Posts")}
           {link("/cities", "Cities")}
+          {link("/gear", "Gear")}
           {link("/about", "About")}
         </nav>
       </div>
