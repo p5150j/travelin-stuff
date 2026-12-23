@@ -20,7 +20,7 @@ export interface Stop {
  * an order the post doesn't.
  */
 const SPURS: Record<string, string[]> = {
-  "El Nido": ["Puerto Princesa", "Corong Corong", "Nacpan Beach"],
+  "El Nido": ["Cebu", "Puerto Princesa", "Corong Corong", "Nacpan Beach"],
   Köln: ["Bleiswijk lab", "The Hague", "Frankfurt"],
   "Australian Coastal": ["Melbourne", "Mildura", "Brisbane", "Gold Coast", "Byron Bay", "K’gari", "Sydney"],
   Saigon: ["Dalat", "Da Nang"],
