@@ -514,3 +514,25 @@ body {
   background: var(--bg);
   padding: 2px 4px;
 }
+
+/* ─── Raptor ───
+   Raptor.tsx: lives below the viewport, peeks up when the footer scrolls in,
+   then runs off the left edge. Legs swap between two frames while running. */
+.raptor {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 9998;
+  pointer-events: none;
+  visibility: hidden;
+  color: var(--ink);
+  fill: currentColor;
+  transform-origin: 50% 50%;
+}
+.raptor-legs-a { display: none; }
+.raptor-running .raptor-legs-a { animation: raptor-stride 0.18s steps(1) infinite; display: inline; }
+.raptor-running .raptor-legs-b { animation: raptor-stride 0.18s steps(1) infinite reverse; }
+@keyframes raptor-stride {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}

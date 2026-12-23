@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { frame } from "./Section";
+import Raptor from "./Raptor";
 
 /**
  * The arus.io footer, colours flipped: one line of mono labels under a 2px
@@ -9,6 +10,7 @@ import { frame } from "./Section";
 export default function Footer() {
   return (
     <footer className="border-t-2 border-ink">
+      <Raptor />
       <div className={`${frame} pt-3 pb-10 flex flex-wrap justify-between gap-x-6 gap-y-2 label`}>
         <span>&copy; {new Date().getFullYear()} Patrick Ortell · a life in motion</span>
         <div className="flex gap-4">
