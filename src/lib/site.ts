@@ -16,3 +16,6 @@ export const siteUrl = (
 ).replace(/\/$/, "");
 
 export const siteName = "Wandering & Working";
+
+/** Not on the route yet, so it can't come from a post. Update when it's booked. */
+export const NEXT_STOP = { city: "Nairobi", country: "Kenya", note: "Probably. Watch this space." };

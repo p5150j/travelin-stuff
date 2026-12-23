@@ -6,6 +6,8 @@ import { citySlug, formatDateRange } from "@/lib/utils";
 import PageHeader from "@/components/PageHeader";
 import FadeUp from "@/components/FadeUp";
 import Section from "@/components/Section";
+import TransitMap, { type Stop } from "@/components/TransitMap";
+import { NEXT_STOP } from "@/lib/site";
 
 export const revalidate = 60;
 
@@ -18,6 +20,14 @@ export const metadata: Metadata = {
 
 export default async function CitiesPage() {
   const cities = await getCities().catch(() => []);
+  // One station per city, at its first post, oldest first. Dates go over as
+  // strings: Firestore Timestamps can't cross into a client component.
+  const stops: Stop[] = cities.map((c) => ({
+    city: c.city,
+    country: c.country,
+    when: c.firstAt ? c.firstAt.toDate().toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }) : "",
+    href: `/cities/${encodeURIComponent(citySlug(c.city))}`,
+  }));
 
   return (
     <>
@@ -27,7 +37,13 @@ export default async function CitiesPage() {
         subtitle={cities.length > 0 ? `${cities.length} cities, in the order I lived them.` : undefined}
       />
 
-      <Section n="01" label="Stops">
+      {stops.length > 0 && (
+        <Section n="01" label="The line">
+          <TransitMap stops={stops} next={NEXT_STOP} />
+        </Section>
+      )}
+
+      <Section n="02" label="Stops">
         {cities.length === 0 ? (
           <p className="text-xl">No cities yet.</p>
         ) : (

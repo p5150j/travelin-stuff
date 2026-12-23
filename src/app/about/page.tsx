@@ -5,6 +5,7 @@ import { getAllPosts } from "@/lib/posts";
 import FadeUp from "@/components/FadeUp";
 import PageHeader from "@/components/PageHeader";
 import Section, { frame } from "@/components/Section";
+import { NEXT_STOP } from "@/lib/site";
 
 export const revalidate = 60;
 
@@ -16,8 +17,6 @@ function yearsSince(year: number, month = 1) {
 
 const yearsShipping = yearsSince(2012);
 
-/** Not on the route yet, so it can't come from a post. Update when it's booked. */
-const NEXT_STOP = { city: "Nairobi", country: "Kenya", note: "Probably. Watch this space." };
 
 export const metadata: Metadata = {
   title: "About",
