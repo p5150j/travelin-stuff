@@ -463,3 +463,54 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ─── Scope cursor ───
+   ScopeCursor.tsx adds .scope-cursor to <html> on mouse/trackpad devices only.
+   Text fields keep a real caret. Lives above the grain overlay. */
+.scope-cursor,
+.scope-cursor * { cursor: none !important; }
+.scope-cursor :is(input, textarea, select, [contenteditable="true"]) { cursor: text !important; }
+
+.scope {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.scope[data-visible="true"] { opacity: 1; }
+
+.scope-reticle {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: square;
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.scope-halo { stroke: var(--bg); stroke-width: 4; }
+.scope-line { stroke: var(--ink); stroke-width: 1.5; }
+.scope-dot { fill: var(--ink); stroke: var(--bg); stroke-width: 1; }
+.scope-ticks { opacity: 0; transition: opacity 0.18s; }
+
+/* Over a link: tighten, quarter-turn, corner brackets lock on. */
+.scope[data-lock="true"] .scope-reticle { transform: scale(0.7) rotate(45deg); }
+.scope[data-lock="true"] .scope-ticks { opacity: 1; }
+/* Click: recoil. */
+.scope[data-fire="true"] .scope-reticle { transform: scale(1.25); transition-duration: 0.05s; }
+
+.scope-readout {
+  position: absolute;
+  left: 26px;
+  top: 20px;
+  white-space: nowrap;
+  font: 500 10px/1 var(--font-mono-family), monospace;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: var(--bg);
+  padding: 2px 4px;
+}

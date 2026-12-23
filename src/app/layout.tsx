@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ScopeCursor from "@/components/ScopeCursor";
 import { siteUrl, siteName } from "@/lib/site";
 
 /* Full arus.io brand match: Geist Sans (black weight for display) + Geist
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <ScopeCursor />
       </body>
     </html>
   );
